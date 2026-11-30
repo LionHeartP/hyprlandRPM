@@ -1,11 +1,11 @@
-%global commit          cd3f9cb052ef557dac1079c60404b80b75c585c6
+%global commit          ac9ad19581e4d721e2a99caf534e142ab25b7bfe
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 %global buildrevision   %(c=%{commit}; echo ${c:0:9})
 %global upstreamname    luciole
 %global upstreamurl     https://github.com/noctalia-dev/%{upstreamname}
 
 Name:           luciole-git
-Version:	0.1.0^13.%{shortcommit}
+Version:	0.1.0^14.%{shortcommit}
 Release:	1%{?dist}
 Summary:        Native Wayland file manager with fast previews, tabs and split view
 
@@ -76,9 +76,9 @@ Suggests:       gvfs-smb
 Suggests:       xdg-terminal-exec
 Suggests:       xdg-desktop-portal
 
-Conflicts:      luciole
+Conflicts:      %{upstreamname}
 # Terra
-Conflicts:      luciole-nightly
+Conflicts:      %{upstreamname}-nightly
 
 %description
 Luciole, a native Wayland file manager using Noctalia rendering and controls (in development)
@@ -99,25 +99,26 @@ Luciole, a native Wayland file manager using Noctalia rendering and controls (in
 %meson_install
 
 %check
-desktop-file-validate %{buildroot}%{_datadir}/applications/dev.noctalia.luciole.desktop
-desktop-file-validate %{buildroot}%{_datadir}/applications/dev.noctalia.luciole-chooser.desktop
+desktop-file-validate %{buildroot}%{_datadir}/applications/dev.noctalia.%{upstreamname}.desktop
+desktop-file-validate %{buildroot}%{_datadir}/applications/dev.noctalia.%{upstreamname}-chooser.desktop
 
 %files
 %doc README.md PACKAGING.md
-%license %{_datadir}/licenses/luciole/LICENSE
-%license %{_datadir}/luciole/assets/fonts/tabler-icons-license.txt
-%{_bindir}/luciole
-%{_datadir}/applications/dev.noctalia.luciole.desktop
-%{_datadir}/applications/dev.noctalia.luciole-chooser.desktop
-%{_datadir}/bash-completion/completions/luciole
-%{_datadir}/dbus-1/services/dev.noctalia.luciole.FileManager1.service
-%{_datadir}/dbus-1/services/org.freedesktop.impl.portal.desktop.luciole.service
-%{_datadir}/fish/vendor_completions.d/luciole.fish
-%{_datadir}/icons/hicolor/scalable/apps/dev.noctalia.luciole.svg
-%{_datadir}/luciole/assets/fonts/noctalia-tabler.ttf
-%{_datadir}/luciole/assets/fonts/tabler.json
-%{_datadir}/xdg-desktop-portal/portals/luciole.portal
-%{_datadir}/zsh/site-functions/_luciole
+%license %{_datadir}/licenses/%{upstreamname}/LICENSE
+%license %{_datadir}/%{upstreamname}/assets/fonts/tabler-icons-license.txt
+%{_bindir}/%{upstreamname}
+%{_datadir}/applications/dev.noctalia.%{upstreamname}.desktop
+%{_datadir}/applications/dev.noctalia.%{upstreamname}-chooser.desktop
+%{_datadir}/bash-completion/completions/%{upstreamname}
+%{_datadir}/dbus-1/services/dev.noctalia.%{upstreamname}.FileManager1.service
+%{_datadir}/dbus-1/services/org.freedesktop.impl.portal.desktop.%{upstreamname}.service
+%{_datadir}/fish/vendor_completions.d/%{upstreamname}.fish
+%{_datadir}/icons/hicolor/scalable/apps/dev.noctalia.%{upstreamname}.svg
+%{_datadir}/%{upstreamname}/assets/fonts/noctalia-tabler.ttf
+%{_datadir}/%{upstreamname}/assets/fonts/tabler.json
+%{_datadir}/%{upstreamname}/assets/translations/
+%{_datadir}/xdg-desktop-portal/portals/%{upstreamname}.portal
+%{_datadir}/zsh/site-functions/_%{upstreamname}
 
 %changelog
 %autochangelog
