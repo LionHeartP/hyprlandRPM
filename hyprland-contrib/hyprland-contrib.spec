@@ -1,6 +1,6 @@
-%global commit0 a54daf843dcdf6f5ff86996ab011de6e86a1bd7c
+%global commit0 5b72d61f3fdfd350cb5719df56f6707d8746155a
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
-%global bumpver 90
+%global bumpver 91
 
 Name:           hyprland-contrib
 Version:        0.1%{?bumpver:^%{bumpver}.git%{shortcommit0}}
