@@ -1,8 +1,8 @@
-%global hyprland_commit 89f484fc1bc57769316b55793d7c8cbbe305b26c
+%global hyprland_commit a6a518a1a789a7e6fcc6fecaa76bb57420f7f329
 %global hyprland_shortcommit %(c=%{hyprland_commit}; echo ${c:0:7})
-%global bumpver 24
-%global commits_count 8245
-%global commit_date Thu Dec 03 09:45:41 2026
+%global bumpver 25
+%global commits_count 8259
+%global commit_date Wed Nov 25 14:24:55 2026
 
 %global udis86_commit 5336633af70f3917760a6d441ff02d93477b0c86
 %global udis86_shortcommit %(c=%{udis86_commit}; echo ${c:0:7})
