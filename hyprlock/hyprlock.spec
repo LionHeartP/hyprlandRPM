@@ -8,6 +8,8 @@ License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprlock
 Source:         %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Source:         https://github.com/Kistler-Group/sdbus-cpp/archive/v%{sdbus_version}/sdbus-%{sdbus_version}.tar.gz
+# Backport commit for hyprgraphics 0.8.0
+Patch:          https://github.com/hyprwm/hyprlock/commit/5a8cc099d6aad78e2e02cfec25487bb4a5524ab0.patch
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}
@@ -39,7 +41,7 @@ Provides:       bundled(sdbus-cpp) = %{sdbus_version}
 %{summary}.
 
 %prep
-%autosetup
+%autosetup -p1
 mkdir -p subprojects/sdbus-cpp
 tar -xf %{SOURCE1} -C subprojects/sdbus-cpp --strip=1
 
