@@ -17,7 +17,7 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(exiv2)
 BuildRequires:  pkgconfig(hyprtoolkit) >= 0.8.0
-BuildRequires:  pkgconfig(hyprutils) >= 0.14.4
+BuildRequires:  pkgconfig(hyprutils) >= 0.14.5
 BuildRequires:  pkgconfig(libdrm)
 BuildRequires:  pkgconfig(pixman-1)
 BuildRequires:  pkgconfig(xkbcommon)
