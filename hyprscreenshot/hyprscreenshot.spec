@@ -1,14 +1,11 @@
-%global commit          eb9d03e997cdec3547cd3c44841855a2322c6ac2
-%global shortcommit     %(c=%{commit}; echo ${c:0:7})
-
 Name:           hyprscreenshot
-Version:        0.1.0^git.%{shortcommit}
-Release:        1%{?dist}
+Version:        0.1.0
+Release:        %autorelease
 Summary:        A hyprtoolkit-based screenshot utility
 
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprscreenshot
-Source0:        https://github.com/hyprwm/hyprscreenshot/archive/%{commit}/%{name}-%{commit}.tar.gz
+Source0:        https://github.com/hyprwm/hyprscreenshot/archive/v%{version}/%{name}-v%{version}.tar.gz
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -31,7 +28,7 @@ Suggests:       tesseract
 A simple screenshot utility for Wayland compositors written in hyprtoolkit
 
 %prep
-%autosetup -n %{name}-%{commit}
+%autosetup -n %{name}-%{version}
 
 %build
 %cmake -GNinja \
