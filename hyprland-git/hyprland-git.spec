@@ -47,6 +47,8 @@ hyprdeps = {
     "pkgconfig(hyprcursor)",
     "pkgconfig(hyprgraphics)",
     "pkgconfig(hyprland-protocols) >= 0.8.0",
+    "pkgconfig(hyprtoolkit-lua)",
+    "pkgconfig(hyprtoolkit)",
     "pkgconfig(hyprutils)",
     "pkgconfig(hyprwayland-scanner)",
     "pkgconfig(hyprwire)",
