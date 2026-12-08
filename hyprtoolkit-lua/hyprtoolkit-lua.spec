@@ -1,6 +1,6 @@
 Name:           hyprtoolkit-lua
 Version:        0.1.0
-Release:        %autorelease
+Release:        %autorelease -b2
 Summary:        Lua 5.5 bindings for Hyprtoolkit
 
 License:        BSD-3-Clause
@@ -33,6 +33,9 @@ Development headers and pkg-config files for %{name}.
 %prep
 %autosetup
 
+# Fedora uses lua.pc / pkgconfig(lua), not lua5.5.pc
+sed -i 's/Requires: hyprtoolkit, lua5\.5/Requires: hyprtoolkit, lua/' hyprtoolkit-lua.pc.in
+
 %if 0%{?fedora} == 44
 %global build_tests OFF
 %global lua_cmod_dir %{_libdir}/lua/5.4
@@ -40,8 +43,6 @@ Development headers and pkg-config files for %{name}.
 # Fedora 44 ships Lua 5.4
 sed -i 's/find_package(Lua 5.5 EXACT REQUIRED)/find_package(Lua 5.4 EXACT REQUIRED)/' CMakeLists.txt
 
-# Lower minimum CMake version for Fedora 44
-sed -i 's/cmake_minimum_required(VERSION 4.3)/cmake_minimum_required(VERSION 3.18)/' CMakeLists.txt
 %else
 %global build_tests ON
 %global lua_cmod_dir %{_libdir}/lua/5.5
