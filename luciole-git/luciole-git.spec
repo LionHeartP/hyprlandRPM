@@ -67,16 +67,15 @@ Recommends:     adwaita-icon-theme
 Recommends:     hicolor-icon-theme
 Recommends:     glycin-loaders
 Recommends:     glib-networking
-
-Suggests:       ffmpeg-free
-Suggests:       ffmpegthumbnailer
-Suggests:       poppler-utils
-Suggests:       7zip
-Suggests:       gvfs-afc
-Suggests:       gvfs-mtp
-Suggests:       gvfs-smb
-Suggests:       xdg-terminal-exec
-Suggests:       xdg-desktop-portal
+Recommends:     (ffmpeg-free or ffmpeg)
+Recommends:     ffmpegthumbnailer
+Recommends:     poppler-utils
+Recommends:     7zip
+Recommends:     gvfs-afc
+Recommends:     gvfs-mtp
+Recommends:     gvfs-smb
+Recommends:     xdg-terminal-exec
+Recommends:     xdg-desktop-portal
 
 Conflicts:      %{upstreamname}
 # Terra
