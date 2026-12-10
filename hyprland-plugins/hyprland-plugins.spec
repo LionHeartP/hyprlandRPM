@@ -1,6 +1,6 @@
 %global commit0 83a30fa111e92514d155b8fdf158f820246a3c42
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
-%global bumpver 1868
+%global bumpver 1869
 
 %global __provides_exclude_from ^(%{_libdir}/hyprland/.*\\.so)$
 
