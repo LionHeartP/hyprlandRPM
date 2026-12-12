@@ -23,6 +23,7 @@ jobs:
 
       - name: Run updaters
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           COPR_WEBHOOK: ${{ secrets.COPR_WEBHOOK }}
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
