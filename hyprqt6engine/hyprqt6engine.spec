@@ -1,14 +1,11 @@
 Name:           hyprqt6engine
 Version:        0.1.0
-Release:        %autorelease -b12
+Release:        %autorelease -b13
 Summary:        Qt6 Theme Provider for Hyprland
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprqt6engine
 Source:         %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch:          fix-build.diff
-
-# https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
-ExcludeArch:    %{ix86}
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
