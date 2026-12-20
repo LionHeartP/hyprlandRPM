@@ -1,9 +1,9 @@
-%global commit          2f6970713d29855a475afc2c8bf08bdaffe7288a
+%global commit          35e91145e3b5fe349024d955d279f7dfa859550c
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 %global upstreamname    noctalia-greeter
 
 Name:   	noctalia-greeter-git
-Version:	1.7.3^4.%{shortcommit}
+Version:	1.7.3^5.%{shortcommit}
 Release:	1%{?dist}
 Summary:	A minimal login greeter for greetd that matches the look and feel of Noctalia Shell.
 
