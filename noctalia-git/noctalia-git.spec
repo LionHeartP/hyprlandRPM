@@ -1,9 +1,9 @@
-%global commit          1e839fb8884973ca91afc80d9cb0f27478c8b87a
+%global commit          8d0b311c9200c1e0aa4df0c62c4e2a88c406c93c
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 %global upstreamname    noctalia
 
 Name:   	noctalia-git
-Version:	5.8.0^11.%{shortcommit}
+Version:	5.8.0^12.%{shortcommit}
 Release:	1%{?dist}
 Summary:	A sleek, customizable desktop shell crafted for Wayland.
 
