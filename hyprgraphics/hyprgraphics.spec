@@ -1,5 +1,5 @@
 Name:           hyprgraphics
-Version:        0.8.0
+Version:        0.9.0
 Release:        %autorelease
 Summary:        Hyprland graphics / resource utilities
 
@@ -14,7 +14,6 @@ BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  giflib-devel
 
-BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(glesv2)
 BuildRequires:  pkgconfig(hyprutils)
 BuildRequires:  pkgconfig(libdrm)
@@ -26,7 +25,6 @@ BuildRequires:  pkgconfig(libmagic)
 BuildRequires:  pkgconfig(libwebp)
 BuildRequires:  pkgconfig(pixman-1)
 BuildRequires:  pkgconfig(libpng)
-BuildRequires:  pkgconfig(pangocairo)
 BuildRequires:  pkgconfig(libheif)
 BuildRequires:  pkgconfig(librsvg-2.0)
 
@@ -57,7 +55,7 @@ Development files for %{name}.
 %files
 %license LICENSE
 %doc README.md
-%{_libdir}/lib%{name}.so.7
+%{_libdir}/lib%{name}.so.8
 %{_libdir}/lib%{name}.so.%{version}
 
 %files devel
