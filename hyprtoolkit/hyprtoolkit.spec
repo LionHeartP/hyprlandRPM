@@ -6,9 +6,8 @@ Summary:        A modern C++ Wayland-native GUI toolkit
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprtoolkit
 Source:         %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-
-# https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
-ExcludeArch:    %{ix86}
+Patch:          https://github.com/hyprwm/hyprtoolkit/commit/fd1518895428a94f5c54121e7e68234907702506.patch
+Patch:          https://github.com/hyprwm/hyprtoolkit/commit/b656e92b0bc2e2b1cb16371d5844e544b337bf7d.patch
 
 BuildRequires:  cmake
 BuildRequires:  cmake(hyprwayland-scanner)
