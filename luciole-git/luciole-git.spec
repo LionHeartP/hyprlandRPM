@@ -1,11 +1,11 @@
-%global commit          4166078ef2d2053b29b4994a2b3a6aaf72327cff
+%global commit          a464c8ffe9d1814eccd499f53a93901bef4ddc02
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 %global buildrevision   %(c=%{commit}; echo ${c:0:9})
 %global upstreamname    luciole
 %global upstreamurl     https://github.com/noctalia-dev/%{upstreamname}
 
 Name:           luciole-git
-Version:	1.3.0^4.%{shortcommit}
+Version:	1.3.0^5.%{shortcommit}
 Release:	1%{?dist}
 Summary:        Native Wayland file manager with fast previews, tabs and split view
 
