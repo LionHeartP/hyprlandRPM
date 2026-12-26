@@ -1,6 +1,6 @@
 %global hyprland_commit 27833b41fc76b837337a961d79a34126ba19267d
 %global hyprland_shortcommit %(c=%{hyprland_commit}; echo ${c:0:7})
-%global bumpver 54
+%global bumpver 55
 %global commits_count 8555
 %global commit_date Fri Dec 25 03:01:25 2026
 

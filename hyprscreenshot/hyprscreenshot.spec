@@ -1,5 +1,5 @@
 Name:           hyprscreenshot
-Version:        0.1.0
+Version:        0.1.1
 Release:        %autorelease
 Summary:        A hyprtoolkit-based screenshot utility
 
@@ -13,7 +13,7 @@ BuildRequires:  ninja-build
 BuildRequires:  pkgconf-pkg-config
 BuildRequires:  desktop-file-utils
 
-BuildRequires:  pkgconfig(hyprtoolkit) >= 0.8.0
+BuildRequires:  pkgconfig(hyprtoolkit) >= 0.9.0
 BuildRequires:  pkgconfig(hyprutils) >= 0.14.3
 BuildRequires:  pkgconfig(pixman-1)
 BuildRequires:  pkgconfig(libdrm)

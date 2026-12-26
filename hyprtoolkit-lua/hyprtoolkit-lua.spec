@@ -1,6 +1,6 @@
 Name:           hyprtoolkit-lua
 Version:        0.1.0
-Release:        %autorelease -b2
+Release:        %autorelease -b3
 Summary:        Lua 5.5 bindings for Hyprtoolkit
 
 License:        BSD-3-Clause

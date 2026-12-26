@@ -1,6 +1,6 @@
 Name:           hyprpaper
 Version:        0.8.5
-Release:        %autorelease -b5
+Release:        %autorelease -b6
 Summary:        Blazing fast wayland wallpaper utility with IPC controls
 # LICENSE: BSD-3-Clause
 # protocols/wlr-layer-shell-unstable-v1.xml: HPND-sell-variant
