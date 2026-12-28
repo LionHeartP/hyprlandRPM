@@ -23,6 +23,8 @@ BuildRequires:  pkgconfig(pixman-1)
 BuildRequires:  pkgconfig(sdbus-c++)
 BuildRequires:  pkgconfig(xkbcommon)
 
+Provides:       PolicyKit-authentication-agent
+
 %description
 A simple polkit authentication agent for Hyprland, written in QT/QML.
 
