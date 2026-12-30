@@ -9,6 +9,12 @@
 
 %global libxkbcommon_version 1.11.0
 
+%if 0%{?fedora} == 44
+%global libinput_minimum_version 1.29
+%else
+%global libinput_minimum_version 1.33
+%endif
+
 Name:           hyprland-git
 Version:        0.57.2%{?bumpver:^%{bumpver}.git%{hyprland_shortcommit}}
 Release:        %autorelease
@@ -29,6 +35,8 @@ Source3:        https://github.com/canihavesomecoffee/udis86/archive/%{udis86_co
 Source0:        %{url}/releases/download/v%{version}/source-v%{version}.tar.gz
 %endif
 Source4:        macros.hyprland
+
+Patch0:         fc44-libinput.patch
 
 %{lua:
 hyprdeps = {
@@ -57,7 +65,7 @@ hyprdeps = {
     "pkgconfig(libdisplay-info)",
     "pkgconfig(libdrm)",
     "pkgconfig(libeis-1.0)",
-    "pkgconfig(libinput) >= 1.28",
+    "pkgconfig(libinput) >= " .. rpm.expand("%{libinput_minimum_version}"),
     "pkgconfig(libliftoff)",
     "pkgconfig(libseat)",
     "pkgconfig(libudev)",
@@ -189,6 +197,9 @@ Requires:       pkgconfig(xkbcommon)
 
 %prep
 %autosetup -n %{?bumpver:Hyprland-%{hyprland_commit}} %{!?bumpver:hyprland-source} -N
+%if 0%{?fedora} == 44
+%autopatch -p1
+%endif
 # Fedora names it lua.pc . The correct version is ensured in the BuildRequires section
 sed -i 's/lua55/lua/g' CMakeLists.txt
 %if 0%{?bumpver}
@@ -217,6 +228,7 @@ source /usr/lib/gcc-toolset/15-env.source
 
 %cmake \
     -GNinja \
+    -DLIBINPUT_MINIMUM_VERSION=%{libinput_minimum_version} \
     -DCMAKE_BUILD_TYPE=Release \
     -DNO_TESTS=TRUE \
     -DBUILD_TESTING=FALSE

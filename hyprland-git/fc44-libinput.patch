@@ -1,0 +1,96 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index f203ada34..7525fe782 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -270,7 +270,9 @@ endif()
+ set(XKBCOMMON_MINIMUM_VERSION 1.11.0)
+ set(WAYLAND_SERVER_MINIMUM_VERSION 1.22.91)
+ set(WAYLAND_SERVER_PROTOCOLS_MINIMUM_VERSION 1.49)
+-set(LIBINPUT_MINIMUM_VERSION 1.33)
++if(NOT DEFINED LIBINPUT_MINIMUM_VERSION)
++    set(LIBINPUT_MINIMUM_VERSION 1.33)
++endif()
+ 
+ pkg_check_modules(deps
+   REQUIRED
+@@ -295,6 +297,10 @@ pkg_check_modules(deps
+   libcanberra
+ )
+ 
++if(deps_libinput_VERSION VERSION_GREATER_EQUAL "1.33")
++    add_compile_definitions(HAS_LIBINPUT_MULTI_FINGER_DRAG)
++endif()
++
+ set(WAYLAND_SERVER_BUILD_VERSION "${deps_wayland-server_VERSION}")
+ set(LIBINPUT_BUILD_VERSION "${deps_libinput_VERSION}")
+ set(LIBDRM_BUILD_VERSION "${deps_libdrm_VERSION}")
+diff --git a/src/config/lua/bindings/LuaBindingsConfigRules.cpp b/src/config/lua/bindings/LuaBindingsConfigRules.cpp
+index 125d626e1..a7fa83669 100644
+--- a/src/config/lua/bindings/LuaBindingsConfigRules.cpp
++++ b/src/config/lua/bindings/LuaBindingsConfigRules.cpp
+@@ -228,7 +228,9 @@ namespace {
+         {"middle_button_emulation", []() -> ILuaConfigValue* { return new CLuaConfigBool(false); }},
+         {"tap_to_click", []() -> ILuaConfigValue* { return new CLuaConfigBool(true); }},
+         {"tap_and_drag", []() -> ILuaConfigValue* { return new CLuaConfigBool(true); }},
+-        {"tap_and_drag_max_fingers", []() -> ILuaConfigValue* { return new CLuaConfigInt(3, 1, 3); }},
++        #ifdef HAS_LIBINPUT_MULTI_FINGER_DRAG
++            {"tap_and_drag_max_fingers", []() -> ILuaConfigValue* { return new CLuaConfigInt(3, 1, 3); }},
++        #endif
+         {"drag_lock", []() -> ILuaConfigValue* { return new CLuaConfigInt(0, 0, 2); }},
+         {"left_handed", []() -> ILuaConfigValue* { return new CLuaConfigBool(false); }},
+         {"scroll_method", []() -> ILuaConfigValue* { return new CLuaConfigString(STRVAL_EMPTY); }},
+diff --git a/src/config/values/ConfigValues.cpp b/src/config/values/ConfigValues.cpp
+index b25a07c01..1897f41d6 100644
+--- a/src/config/values/ConfigValues.cpp
++++ b/src/config/values/ConfigValues.cpp
+@@ -429,8 +429,10 @@ std::vector<SP<IValue>> Values::getConfigValues() {
+         MS<Int>("input:touchpad:drag_lock", "When enabled, lifting the finger off while dragging will not drop the dragged item.", 0,
+                 {.min = 0, .max = 2, .refresh = Supplementary::REFRESH_INPUT_DEVICES}),
+         MS<Bool>("input:touchpad:tap-and-drag", "Sets the tap and drag mode for the touchpad", true, {.refresh = Supplementary::REFRESH_INPUT_DEVICES}),
+-        MS<Int>("input:touchpad:tap_and_drag_max_fingers", "The maximum number of fingers in a tap that can start a tap-and-drag.", 3,
+-                {.min = 1, .max = 3, .refresh = Supplementary::REFRESH_INPUT_DEVICES}),
++        #ifdef HAS_LIBINPUT_MULTI_FINGER_DRAG
++            MS<Int>("input:touchpad:tap_and_drag_max_fingers", "The maximum number of fingers in a tap that can start a tap-and-drag.", 3,
++                    {.min = 1, .max = 3, .refresh = Supplementary::REFRESH_INPUT_DEVICES}),
++        #endif
+         MS<Bool>("input:touchpad:flip_x", "Inverts the horizontal movement of the touchpad", false, {.refresh = Supplementary::REFRESH_INPUT_DEVICES}),
+         MS<Bool>("input:touchpad:flip_y", "Inverts the vertical movement of the touchpad", false, {.refresh = Supplementary::REFRESH_INPUT_DEVICES}),
+         MS<Int>("input:touchpad:drag_3fg", "Whether to use 3 or 4 finger drag.", 0,
+diff --git a/src/config/values/ConfigValues.hpp b/src/config/values/ConfigValues.hpp
+index b47906952..8bb7f99fe 100644
+--- a/src/config/values/ConfigValues.hpp
++++ b/src/config/values/ConfigValues.hpp
+@@ -164,7 +164,9 @@ namespace Config::Values {
+         "input:touchpad:middle_button_emulation",
+         "input:touchpad:tap-to-click",
+         "input:touchpad:tap-and-drag",
+-        "input:touchpad:tap_and_drag_max_fingers",
++        #ifdef HAS_LIBINPUT_MULTI_FINGER_DRAG
++            "input:touchpad:tap_and_drag_max_fingers",
++        #endif
+         "input:touchpad:drag_lock",
+         "input:left_handed",
+         "input:tablet:left_handed",
+diff --git a/src/input/DeviceConfig.cpp b/src/input/DeviceConfig.cpp
+index db8378baf..1ede765a4 100644
+--- a/src/input/DeviceConfig.cpp
++++ b/src/input/DeviceConfig.cpp
+@@ -201,11 +201,13 @@ void Input::DeviceConfig::applyPointer(SP<IPointer> pointer) {
+             libinput_device_config_tap_set_drag_enabled(LIBINPUTDEV, LIBINPUT_CONFIG_DRAG_DISABLED);
+         else
+             libinput_device_config_tap_set_drag_enabled(LIBINPUTDEV, LIBINPUT_CONFIG_DRAG_ENABLED);
+-
+-        // libinput's enum is contiguous, starting at SINGLE_FINGER_ONLY
+-        const auto TAP_DRAG_FINGERS = std::clamp(Config::mgr()->getDeviceInt(devname, "tap_and_drag_max_fingers", "input:touchpad:tap_and_drag_max_fingers"), 1, 3);
+-        libinput_device_config_tap_set_multi_finger_drag_enabled(
+-            LIBINPUTDEV, sc<libinput_config_multi_finger_drag_state>(LIBINPUT_CONFIG_MULTI_FINGER_DRAG_SINGLE_FINGER_ONLY + TAP_DRAG_FINGERS - 1));
++            
++        #ifdef HAS_LIBINPUT_MULTI_FINGER_DRAG
++            // libinput's enum is contiguous, starting at SINGLE_FINGER_ONLY
++            const auto TAP_DRAG_FINGERS = std::clamp(Config::mgr()->getDeviceInt(devname, "tap_and_drag_max_fingers", "input:touchpad:tap_and_drag_max_fingers"), 1, 3);
++            libinput_device_config_tap_set_multi_finger_drag_enabled(
++                LIBINPUTDEV, sc<libinput_config_multi_finger_drag_state>(LIBINPUT_CONFIG_MULTI_FINGER_DRAG_SINGLE_FINGER_ONLY + TAP_DRAG_FINGERS - 1));
++        #endif
+ 
+         const auto TAP_DRAG_LOCK = Config::mgr()->getDeviceInt(devname, "drag_lock", "input:touchpad:drag_lock");
+         if (TAP_DRAG_LOCK >= 0 && TAP_DRAG_LOCK <= 2) {
