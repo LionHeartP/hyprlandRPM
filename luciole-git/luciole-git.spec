@@ -106,9 +106,9 @@ grep -Fq 'installedDataRoot() / "luciole/toolkit"' toolkit/core/files/resource_p
 
 %build
 %meson \
+    --auto-features=disabled \
     --buildtype=release \
     -Db_ndebug=true \
-    -Dauto_features=disabled \
     -Dluciole=enabled \
     -Dtests=disabled
 %meson_build
