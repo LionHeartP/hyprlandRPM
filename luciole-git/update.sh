@@ -36,21 +36,36 @@ trap 'rm -rf -- "$tmp"' EXIT
 git clone --quiet --bare --filter=blob:none --single-branch --no-tags --branch main "$upstream" "$tmp/pollen"
 pollen_git() { git -C "$tmp/pollen" "$@"; }
 head=$(pollen_git rev-parse HEAD)
-if [[ $old == "$head" ]]; then
+# Keep the pin for unrelated changes, but still check its version.
+target=$old
+if [[ $old != "$head" ]]; then
+    pollen_git merge-base --is-ancestor "$old" "$head" || die "Pinned Pollen revision is missing or history diverged"
+    if pollen_git diff --quiet --no-renames "$old" "$head" -- "${paths[@]}"; then
+        echo "No Luciole or shared input changes"
+    else
+        status=$?
+        [[ $status == 1 ]] || die "Cannot compare upstream trees"
+        target=$head
+    fi
+fi
+
+# Meson reads the repository-root VERSION at the exact source revision.
+upstream_version=$(pollen_git show "$target:VERSION") || die "Cannot read Pollen VERSION"
+upstream_version=${upstream_version%$'\r'}
+# Restrict sort -V to canonical numeric triples, where its ordering matches RPM.
+triple='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+[[ $base =~ $triple && $upstream_version =~ $triple ]] || die "Unexpected version format: $base -> $upstream_version"
+if [[ $upstream_version != "$base" ]]; then
+    highest=$(printf '%s\n' "$base" "$upstream_version" | LC_ALL=C sort -V | tail -n 1)
+    [[ $highest == "$upstream_version" ]] || die "Refusing downgrade from $base to $upstream_version"
+    base=$upstream_version
+    next=1
+elif [[ $target == "$old" ]]; then
     echo "Already up to date"
     exit 0
 fi
-pollen_git merge-base --is-ancestor "$old" "$head" || die "Pinned Pollen revision is missing or history diverged"
-if pollen_git diff --quiet --no-renames "$old" "$head" -- "${paths[@]}"; then
-    echo "No Luciole or shared input changes"
-    exit 0
-else
-    status=$?
-    [[ $status == 1 ]] || die "Cannot compare upstream trees"
-fi
-
-# VERSION is a build input. Keep the existing RPM base and advance its counter.
-awk -v sha="$head" -v version="$base^$next.%{shortcommit}" '
+printf 'Updating %s to %s^%s.%s\n' "$spec" "$base" "$next" "${target:0:7}"
+awk -v sha="$target" -v version="$base^$next.%{shortcommit}" '
     $1=="%global" && $2=="commit" { $0="%global commit          " sha }
     $1=="Version:" { $0="Version:\t" version }
     $1=="Release:" { $0="Release:\t1%{?dist}" }
@@ -63,5 +78,5 @@ remote=$(git ls-remote --exit-code --heads origin "refs/heads/$branch")
 cat "$tmp/spec" > "$spec"
 git -c user.name="${GIT_AUTHOR_NAME:-github-actions[bot]}" \
     -c user.email="${GIT_AUTHOR_EMAIL:-41898282+github-actions[bot]@users.noreply.github.com}" \
-    commit --only -m "up rev luciole-git-$base^$next+${head:0:7}" -- "$spec"
+    commit --only -m "up rev luciole-git-$base^$next+${target:0:7}" -- "$spec"
 git push
