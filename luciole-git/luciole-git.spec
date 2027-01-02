@@ -1,4 +1,4 @@
-%global commit          4c7e2ca090039f4bcfbab6a5a444e147ac7e163a
+%global commit          ae0a4592bd42617557aedcaa0d26fe90d0ffb994
 %global shortcommit     %(echo %{commit} | cut -c1-7)
 %global upstreamname    luciole
 %global upstreamrepo    pollen
